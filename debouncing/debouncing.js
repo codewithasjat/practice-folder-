@@ -5,6 +5,8 @@ const callApi = (e) => {
 };
 input.addEventListener("input", callApi);
 
+// to solve above problem we need debouncing so that multipla api call should not be passed 
+
 
 const debounce = (funct, wait)=>{
     return (e)=>{
@@ -14,5 +16,5 @@ const debounce = (funct, wait)=>{
 
 }
 
-const debouncedCallApi = debounce(callApi , 500)
+const debouncedCallApi = debounce(debounce , 500)
 console.log(debouncedCallApi);
