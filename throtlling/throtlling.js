@@ -11,3 +11,9 @@ inputElement.addEventListener("input",callApi)
 document.addEventListener("mouseover", ()=>{
     span.innerText = ++span.innerText
 })
+
+function throttle (func , delay){
+   return ()=>{
+    
+   }
+}
