@@ -105,6 +105,19 @@ let obj ={
     return 2
   }
 }
-const {name :username, age } = obj
-console.log(username , age);
-// console.log(obj.kaam());
+
+// let arr2 =arr.splice(0,3)
+// console.log(arr);
+// console.log(arr2);
+
+
+
+function a (a){
+  return function b (b){
+    return function c (c){
+     return a+b+c
+    }
+  }
+}
+
+console.log(a(2)(4)(6));
