@@ -112,12 +112,45 @@ let obj ={
 
 
 
-function a (a){
-  return function b (b){
-    return function c (c){
-     return a+b+c
-    }
-  }
+// function a (a){
+//   return function b (b){
+//     return function c (c){
+//      return a+b+c
+//     }
+//   }
+// }
+
+// console.log(a(2)(4)(6));
+
+// memoization
+
+function memoize(fn) {
+
+    let cache = {};
+
+    return function(n) {
+
+        if (n in cache) {
+            console.log("Fetching from cache...");
+            return cache[n];
+        }
+
+        console.log("Calculating...");
+
+        let result = fn(n);
+
+        cache[n] = result;
+
+        return result;
+    };
 }
 
-console.log(a(2)(4)(6));
+function square(n) {
+    return n * n;
+}
+
+const memoizedSquare = memoize(square);
+
+console.log(memoizedSquare(5));
+console.log(memoizedSquare(5));
+console.log(memoizedSquare(6));
