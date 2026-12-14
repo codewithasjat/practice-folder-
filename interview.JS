@@ -81,10 +81,30 @@
 
 // console.log(add(2)(3)(4)());
 
-document.addEventListener("keydown", function (event) {
-  console.log(event.key);
-  console.log(event.code);
-  console.log(event.shiftKey);
-  console.log(event.ctrlKey);
-});
+// document.addEventListener("keydown", function (event) {
+//   console.log(event.key);
+//   console.log(event.code);
+//   console.log(event.shiftKey);
+//   console.log(event.ctrlKey);
+// });
 
+// let str = "accio job"
+
+//  let str2 = str.charAt(3)
+//  console.log(str2);
+
+// console.log( Math.trunc(1.599)
+// );
+
+let obj ={
+  name :"asjat",
+  age : 24 ,
+  city : "pune ",
+   kaam :function (){
+    console.log("asjat");
+    return 2
+  }
+}
+const {name :username, age } = obj
+console.log(username , age);
+// console.log(obj.kaam());
