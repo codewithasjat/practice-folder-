@@ -106,6 +106,8 @@ let obj ={
   }
 }
 
+
+
 // let arr2 =arr.splice(0,3)
 // console.log(arr);
 // console.log(arr2);
@@ -122,35 +124,26 @@ let obj ={
 
 // console.log(a(2)(4)(6));
 
-// memoization
+function bankAccountBalance(balance){
+    let accountbalance = balance;
 
-function memoize(fn) {
-
-    let cache = {};
-
-    return function(n) {
-
-        if (n in cache) {
-            console.log("Fetching from cache...");
-            return cache[n];
-        }
-
-        console.log("Calculating...");
-
-        let result = fn(n);
-
-        cache[n] = result;
-
-        return result;
-    };
+    this.update = function(mony){
+        accountbalance+=mony;
+    }
+     
+    this.accountbalance = function(){
+        return accountbalance
+    }
 }
 
-function square(n) {
-    return n * n;
-}
+const customer = new bankAccountBalance(500)
+   customer.age = 34;
+console.log(customer);
+customer.update(300)
+console.log(customer.accountbalance());
 
-const memoizedSquare = memoize(square);
 
-console.log(memoizedSquare(5));
-console.log(memoizedSquare(5));
-console.log(memoizedSquare(6));
+
+
+
+
