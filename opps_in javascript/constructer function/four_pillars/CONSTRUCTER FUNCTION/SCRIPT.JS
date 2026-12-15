@@ -1,40 +1,44 @@
-   function getage(){
-            return new Date().getFullYear()-this.age
-        };
+// function getage(){
+//   return(this.age);
+// }
 
-function getUserage(firstName , LastName , age){
-    const user = {
-        firstName,
-        LastName,
-        age,
-       getage
+// function getuserAge(firstName,LastName,age){
+//   const user ={
+//      firstName,
+//      LastName,
+//      age,
+//      getage
+//   }
 
-    }
-  return user
-}
+//   return user
 
-const result1 = getUserage("asjat","bagwan",76)
-console.log(result1.getage())
-const result2 = getUserage("anurag","mishra",86)
-console.log(result2.getage())
+// }
+
+// const result1 = getuserAge("asjat","bagwan",23)
+// console.log(result1);
+// console.log(result1.getage());
 
 // new keyword
 
 
-//secod part
-function creatUser(firstName, LastName, age) {
-  this.firstName = firstName;
-  this.LastName = LastName;
-  this.age = age;
+// //secod part
+function user1(firstName , LastName ,age){
+
+  this.firstName = firstName
+  this.LastName = LastName
+  this.age = age
+
+  user1.prototype.getuserage = function(){
+    return new Date().getFullYear() - this.age;
+
+  }
+  user1.prototype.username = function(){
+    return `${this.LastName} is software developer`
+
+  }
+
 }
 
-// creatUser.prototype.getuserage = function(){
-//    return  new Date().getFullYear()-this.age
-// }
-
-creatUser.prototype.getName = function(){
-  return `${this.firstName} loves misba `
-}
-const user1 = new creatUser("asjat","bagwan ",23)
-console.log(user1.getName())
-const user2 = new creatUser("misba","bagwan ",63)
+const result = new user1("asjat","bagwan",34)
+console.log(result.getuserage());
+console.log(result.username());

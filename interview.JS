@@ -124,23 +124,35 @@ let obj ={
 
 // console.log(a(2)(4)(6));
 
-function bankAccountBalance(balance){
-    let accountbalance = balance;
+// function bankAccountBalance(balance){
+//     let accountbalance = balance;
 
-    this.update = function(mony){
-        accountbalance+=mony;
-    }
+//     this.update = function(mony){
+//         accountbalance+=mony;
+//     }
      
-    this.accountbalance = function(){
-        return accountbalance
-    }
-}
+//     this.accountbalance = function(){
+//         return accountbalance
+//     }
+// }
 
-const customer = new bankAccountBalance(500)
-   customer.age = 34;
-console.log(customer);
-customer.update(300)
-console.log(customer.accountbalance());
+// const customer = new bankAccountBalance(500)
+//    customer.age = 34;
+// console.log(customer);
+// customer.update(300)
+// console.log(customer.accountbalance());
+
+
+class bankAccount{
+    deposit(mony){
+       console.log(mony);
+    }
+
+   
+
+}
+const user = new bankAccount(100)
+user.deposit(200)
 
 
 
