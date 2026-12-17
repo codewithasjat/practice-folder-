@@ -143,33 +143,25 @@ let obj ={
 // console.log(customer.accountbalance());
 
 
-class bankAccount{
-    deposit(mony){
-       console.log(mony);
-    }
 
-   
+ function getage(){
+  return  new Date().getFullYear()-this.age
+ }
 
-}
-const user = new bankAccount(100)
-user.deposit(200)
+ 
 
-
-function makehttprequest(name,surname,age){
-  const user = {
-    name,
-    surname,
-    age,
-
+ class student{
+  constructor(fullname,surname,age){
+      this.fullname = fullname
+  this.surname= surname
+  this.age = age
+  this.getage = getage
   }
-  return user
+ }
 
-}
-
-
- const user = makehttprequest("asjat","bagwan",23)
-
-console.log(user);
+ const user = new student("asjat","bagwan",45)
+ console.log(user.getage());
+ console.log(user);
 
 
 

@@ -55,20 +55,22 @@
 // private properties
 
 class User {
-    #salary = 30000;
+    #salary = 30000
+    static name = "asjat"
 
-    getSalary() {
+    get Salary() {
         return this.#salary;
     }
 
-    setSalary(amount) {
+    bigSalary(amount) {
         if (amount > 0) {
-            this.#salary = amount;
+           return this.#salary = amount;
         }
     }
 }
 
 const user1 = new User();
 console.log(user1);
-
-console.log(user1.getSalary());
+console.log(User.name);
+console.log(user1.Salary);
+console.log(user1.bigSalary(89));
