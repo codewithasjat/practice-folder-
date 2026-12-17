@@ -155,7 +155,21 @@ const user = new bankAccount(100)
 user.deposit(200)
 
 
+function makehttprequest(name,surname,age){
+  const user = {
+    name,
+    surname,
+    age,
 
+  }
+  return user
+
+}
+
+
+ const user = makehttprequest("asjat","bagwan",23)
+
+console.log(user);
 
 
 

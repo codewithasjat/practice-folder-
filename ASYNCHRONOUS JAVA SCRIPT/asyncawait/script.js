@@ -14,17 +14,14 @@
 //  makeHttpRequest()
 
 
-async function makeHttpRequest2() {
-    const result = await fetch("https://httpbin.org/delay/3")
-    const data = await json()
-   const result2 = "misba"
-   console.log(result2)
-
-   console.log(data)
-
+async function makeHttpRequest() {
+    const user = await fetch("https://httpbin.org/delay/3")
+    const result = await user.json()
+    console.log(result);
+    
 }
 
-makeHttpRequest2()
+makeHttpRequest()
 
 
 

@@ -1,69 +1,71 @@
-const resolvebtn = document.querySelector(".first")
-const rejectbtn = document.querySelector(".second")
-const xhr = document.querySelector(".xhr")
+// const resolvebtn = document.querySelector(".first")
+// const rejectbtn = document.querySelector(".second")
 
+// const p = new Promise ((resolve , reject)=> {
 
-// const p = new Promise((resolve ,reject)=>{
-//  resolvebtn.addEventListener("click",()=>{
-//    resolve("promise resloved")
-//  })
+//   resolvebtn.addEventListener("click",()=>{
+//     resolve("resolve")
+//   })
+//   rejectbtn.addEventListener("click",()=>{
+//     reject("reject")
+//   })
 
-//  rejectbtn.addEventListener("click",()=>{
-//   reject("promise reject")
-//  })
 // })
-
 // p.then((data)=>{
-// console.log(data)
-// return "misba"
+// console.log(data);
+// return "asjat"
 // }).then((data)=>{
-//   console.log(data)
+// console.log(data);
 // }).catch((err)=>{
-// console.log(err)
+// console.log(err);
 // })
 
 
 
 // solving call back hell using promises
 
+function makehttprequest(method,url){
+const xhr = new XMLHttpRequest()
+xhr.responseType = "json"
 
-function MakeHttpRequest(method , url){
-  const xhr = new XMLHttpRequest()
-  xhr.responseType = "json"
- const p = new Promise((resolve,reject)=>{
-   xhr.addEventListener("load",()=>{
-      resolve(xhr.response)
-   })
-   xhr.addEventListener("error",()=>{
-      reject(xhr.response)
-   })
- })
+const p = new Promise((resolve,reject)=>{
+
+xhr.addEventListener("load",()=>{
+  resolve (xhr.response)
+})
+
+xhr.addEventListener("error",()=>{
+  reject(xhr.response)
+})
+
+
+
+})
 xhr.open(method,url)
 xhr.send()
 return p
+
 }
 
-const url = "https://jsonplaceholder.typicode.com/users/1"
-
-MakeHttpRequest("GET",url)
-
+makehttprequest("GET","https://jsonplaceholder.typicode.com/users/1")
 
 // .then((data)=>{
-// console.log(data)
-// }).catch((error)=>{
-// console.log(error)
+//   console.log(data);
+//   return data
+// }).then((data)=>{
+// console.log(data.id);
+// return data
+// }).then((data)=>{
+// console.log(data.address);
 // })
 
-.then ((data)=>{
-console.log(data)
-return data
-}).then((data)=>{
-console.log(data.id)
-return data
-}).then((data)=>{
-console.log(data.name)
+.then((data)=>{
+console.log("USER:",data);
+return makehttprequest("GET",`https://jsonplaceholder.typicode.com/posts?userId= ${data.id}`)
+}).then((posts)=>{
+console.log("posts:",posts);
 })
- 
+
 
 
 
