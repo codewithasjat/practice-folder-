@@ -1,10 +1,15 @@
+const card = document.querySelector(".child")
 const container = document.querySelector(".container")
-const card= document.querySelector(".child")
-let count =1
-container.addEventListener("click",()=>{
-    count++
- const newCard = card.cloneNode(true)
-   card.setAttribute("class", "child");
-   container.appendChild(newCard)
-   newCard.textContent=count
+let count = 2 
+card.addEventListener("click",()=>{
+  const newCard = card.cloneNode("true")
+  newCard.textContent = count++
+  
+  container.append(newCard)
+
+
 })
+
+const h1 = document.createElement("h1")
+console.log(h1);
+

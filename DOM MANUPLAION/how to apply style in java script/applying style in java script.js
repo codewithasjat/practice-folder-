@@ -7,7 +7,7 @@ console.log(anchor)
 
 anchor.forEach((anchor)=>{
 
-    anchor.style.color=('orange')
+    anchor.style.color=('green')
 })
 
 
